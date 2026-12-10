@@ -1,0 +1,17 @@
+services:
+  cnae-processor:
+    build: .
+    container_name: tourwise-cnae-processor
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data:ro
+    expose:
+      - "8000"
+    networks:
+      - tourwise-network
+
+networks:
+  tourwise-network:
+    external: true
